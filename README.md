@@ -47,8 +47,8 @@ dmi-client-cli dcat_broker assertion --audience EU.EORI.DMISAT
 dmi-client-cli dcat_broker create-catalog \
   --title "My catalog" \
   --description "Example catalog" \
-  --publisher "https://example.org/org" \
-  --rights-holder "https://example.org/org"
+  --publisher "urn:ishare:NL.EORI.LIFEELEC4DMI" \
+  --rights-holder "urn:ishare:NL.EORI.LIFEELEC4DMI"
 
 dmi-client-cli dcat_broker list-catalogs
 dmi-client-cli dcat_broker get-catalog <id>
