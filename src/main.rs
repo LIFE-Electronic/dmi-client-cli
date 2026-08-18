@@ -8,9 +8,9 @@ mod token;
 
 #[derive(Parser)]
 struct Cli {
-    #[arg(long, default_value = "config.json")]
+    #[arg(long, global = true, default_value = "config.json")]
     config: PathBuf,
-    #[arg(long, short)]
+    #[arg(long, short, global = true)]
     profile: Option<String>,
     project: String,
     #[command(subcommand)]
@@ -48,8 +48,9 @@ enum Command {
 fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
     let config = config::read_config(&cli.config)?;
-    let profile = config.profile(cli.profile.as_deref())?;
+    let (profile_name, profile) = config.profile(cli.profile.as_deref())?;
     let project = config.project(&cli.project)?;
+    eprintln!("using profile '{profile_name}' ({})", profile.client_eori);
 
     match cli.command {
         Command::Assertion { audience } => {

@@ -35,13 +35,13 @@ pub fn read_config(path: &Path) -> anyhow::Result<Config> {
 }
 
 impl Config {
-    pub fn profile(&self, name: Option<&str>) -> anyhow::Result<&Profile> {
+    pub fn profile(&self, name: Option<&str>) -> anyhow::Result<(&str, &Profile)> {
         let name = match name.or(self.default_profile.as_deref()) {
             Some(name) => name,
             None => bail!("no --profile given and no default_profile in config"),
         };
-        match self.profiles.get(name) {
-            Some(profile) => Ok(profile),
+        match self.profiles.get_key_value(name) {
+            Some((name, profile)) => Ok((name, profile)),
             None => bail!(
                 "unknown profile '{name}', available: {}",
                 self.profiles.keys().cloned().collect::<Vec<_>>().join(", ")
