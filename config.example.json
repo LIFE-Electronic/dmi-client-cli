@@ -1,0 +1,18 @@
+{
+  "default_profile": "LIFE",
+  "profiles": {
+    "LIFE": {
+      "client_eori": "NL.EORI.LIFEELEC4DMI",
+      "client_cert_path": "/path/to/NL.EORI.LIFEELEC4DMI.p12",
+      "client_cert_pass": "changeme",
+      "satellite_url": "https://registry-mw.staging.dmi-ecosysteem.nl",
+      "satellite_eori": "EU.EORI.DMISAT"
+    }
+  },
+  "projects": {
+    "dcat_broker": {
+      "base_url": "https://broker.dexes.eu",
+      "audience_eori": "NL.EORI.LIFEELEC4DMI"
+    }
+  }
+}
