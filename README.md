@@ -13,9 +13,7 @@ Copy `config.example.json` to `config.json` (or point elsewhere with `--config`)
     "LIFE": {
       "client_eori": "NL.EORI.LIFEELEC4DMI",
       "client_cert_path": "/path/to/NL.EORI.LIFEELEC4DMI.p12",
-      "client_cert_pass": "changeme",
-      "satellite_url": "https://registry-mw.staging.dmi-ecosysteem.nl",
-      "satellite_eori": "EU.EORI.DMISAT"
+      "client_cert_pass": "changeme"
     }
   },
   "projects": {
@@ -27,7 +25,7 @@ Copy `config.example.json` to `config.json` (or point elsewhere with `--config`)
 }
 ```
 
-- **profiles** — who you are: your EORI, `.p12` client certificate + password, and the iSHARE satellite to authenticate against. Select one with `--profile`, or omit it to use `default_profile`.
+- **profiles** — who you are: your EORI and `.p12` client certificate and password. Select one with `--profile`, or omit it to use `default_profile`.
 - **projects** — where you're calling: the API `base_url` and the `audience_eori` the token is issued for. Every command takes a project name as its first argument.
 
 ## Usage

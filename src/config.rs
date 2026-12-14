@@ -17,8 +17,6 @@ pub struct Profile {
     pub client_eori: String,
     pub client_cert_path: String,
     pub client_cert_pass: String,
-    pub satellite_url: String,
-    pub satellite_eori: String,
 }
 
 #[derive(Deserialize)]
