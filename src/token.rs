@@ -1,7 +1,7 @@
 use std::path::Path;
 
 use anyhow::{Context, bail};
-use ishare::ishare::ISHARE;
+use ishare::Identity;
 use serde::Deserialize;
 
 use crate::config::{Profile, Project};
@@ -18,17 +18,13 @@ pub fn client_assertion(profile: &Profile, audience: &str) -> anyhow::Result<Str
             profile.client_cert_path
         );
     }
-    let ishare = ISHARE::new(
-        profile.client_cert_path.clone(),
-        profile.client_cert_pass.clone(),
-        profile.satellite_url.clone(),
-        None,
-        profile.client_eori.clone(),
-        profile.satellite_eori.clone(),
-        None,
+    let identity = Identity::from_p12(
+        &profile.client_cert_path,
+        &profile.client_cert_pass,
+        &profile.client_eori,
     )
     .context("could not load client certificate")?;
-    ishare
+    identity
         .create_client_assertion(audience.to_owned())
         .context("could not create client assertion")
 }
