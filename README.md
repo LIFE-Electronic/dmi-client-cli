@@ -52,3 +52,15 @@ dmi-client-cli dcat_broker list-catalogs
 dmi-client-cli dcat_broker get-catalog <id>
 dmi-client-cli dcat_broker delete-catalog <id>
 ```
+
+## Dossiers and compliance tokens
+
+```sh
+dmi-client-cli --profile CLEARING_V3 governance_v4_staging get-offer-dossier <offer-id>
+dmi-client-cli --profile CLEARING_V3 governance_v4_staging get-transaction-dossier <transaction-id>
+dmi-client-cli --profile CLEARING_V3 governance_v4_staging compliance-token <offer-id> <transaction-id>
+```
+
+Pass one or more dossier UUIDs to print one JWT per line. Add `--decode` for JSON claims (an array for multiple dossiers). Decoding does not verify signatures.
+
+To create an unsigned staging transaction dossier, run `dmi-client-cli --profile CLEARING_V3 governance_v4_staging create-transaction-dossier request.json`. This sends the supplied JSON object once, without adding defaults or signing the dossier. Check the transaction ID before retrying an ambiguous failure.

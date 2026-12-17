@@ -30,10 +30,24 @@ pub fn client_assertion(profile: &Profile, audience: &str) -> anyhow::Result<Str
 }
 
 pub fn machine_token(profile: &Profile, project: &Project) -> anyhow::Result<String> {
+    request_token(
+        &reqwest::blocking::Client::new(),
+        profile,
+        project,
+        "/connect/machine/token",
+    )
+}
+
+pub fn request_token(
+    client: &reqwest::blocking::Client,
+    profile: &Profile,
+    project: &Project,
+    path: &str,
+) -> anyhow::Result<String> {
     let assertion = client_assertion(profile, &project.audience_eori)?;
 
-    let response = reqwest::blocking::Client::new()
-        .post(format!("{}/connect/machine/token", project.base_url))
+    let response = client
+        .post(format!("{}{path}", project.base_url.trim_end_matches('/')))
         .form(&[
             ("grant_type", "client_credentials"),
             (
