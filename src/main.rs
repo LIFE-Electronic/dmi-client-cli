@@ -3,6 +3,7 @@ use std::path::PathBuf;
 use clap::{Parser, Subcommand};
 
 mod catalog;
+mod compliance;
 mod config;
 mod token;
 
@@ -20,6 +21,24 @@ struct Cli {
 #[derive(Subcommand)]
 enum Command {
     Token,
+    GetOfferDossier {
+        id: uuid::Uuid,
+    },
+    /// Create an unsigned transaction dossier from a JSON request file
+    CreateTransactionDossier {
+        request: PathBuf,
+    },
+    GetTransactionDossier {
+        id: uuid::Uuid,
+    },
+    /// Fetch one JWT per offer or transaction dossier, in argument order
+    ComplianceToken {
+        #[arg(required = true, num_args = 1.., value_name = "DOSSIER_ID")]
+        dossier_ids: Vec<uuid::Uuid>,
+        /// Print JSON claims without verifying signatures
+        #[arg(long)]
+        decode: bool,
+    },
     Assertion {
         #[arg(long)]
         audience: Option<String>,
@@ -58,6 +77,19 @@ fn main() -> anyhow::Result<()> {
             println!("{}", token::client_assertion(profile, audience)?);
         }
         Command::Token => println!("{}", token::machine_token(profile, project)?),
+        Command::GetOfferDossier { id } => {
+            compliance::get_dossier(profile, project, "offer-dossier", id)?
+        }
+        Command::CreateTransactionDossier { request } => {
+            compliance::create_transaction_dossier(profile, project, &request)?
+        }
+        Command::GetTransactionDossier { id } => {
+            compliance::get_dossier(profile, project, "transaction-dossier", id)?
+        }
+        Command::ComplianceToken {
+            dossier_ids,
+            decode,
+        } => compliance::run(profile, project, &dossier_ids, decode)?,
         Command::CreateCatalog {
             title,
             lang,
